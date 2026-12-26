@@ -108,7 +108,7 @@ Every value goes through json_encode, and each "<" goes out as \u003c (the same 
         {%- if person_name %}
         "publisher": {{ person_ref | safe }},
         {%- endif %}
-        "inLanguage": {{ lang | json_encode | safe }},
+        "inLanguage": {{ document_lang | json_encode | safe }},
         "url": {{ page.permalink | json_encode | safe }},
         "mainEntityOfPage": {{ page.permalink | json_encode | safe }}
     }
@@ -160,7 +160,7 @@ Every value goes through json_encode, and each "<" goes out as \u003c (the same 
         {%- elif page?.relative_path and author_json %}
         "author": {{ author_json | safe }},
         {%- endif %}
-        "inLanguage": {{ lang | json_encode | safe }},
+        "inLanguage": {{ document_lang | json_encode | safe }},
         "isPartOf": {{ website | safe }}
     }
     {%- endif %}
